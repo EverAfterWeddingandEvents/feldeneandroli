@@ -42,7 +42,7 @@ const ics = [
   "DTEND:20261223T140000Z", // 10:00 PM PHT
   "SUMMARY:Feldene & Roli's Wedding",
   "LOCATION:St. Joseph The Holy Rosary Cathedral\\, Sindangan\\, Zamboanga del Norte",
-  "DESCRIPTION:Ceremony at 2:00 PM. Reception to follow.",
+  "DESCRIPTION:Ceremony at 2:00 PM. Reception to follow at Aira's Complex\\, Maningol Building\\, Sindangan.",
   "END:VEVENT",
   "END:VCALENDAR",
 ].join("\r\n");
@@ -127,3 +127,90 @@ form.addEventListener("submit", async (e) => {
     submitBtn.textContent = "Send RSVP";
   }
 });
+
+// ---- Gallery lightbox ----
+const lightbox = document.getElementById("lightbox");
+const lightboxImg = document.getElementById("lightbox-img");
+const photos = [...document.querySelectorAll("#gallery-grid a")];
+let photoIndex = 0;
+
+function showPhoto(i) {
+  photoIndex = (i + photos.length) % photos.length;
+  lightboxImg.src = photos[photoIndex].href;
+  lightboxImg.alt = photos[photoIndex].querySelector("img").alt;
+}
+
+if (lightbox && typeof lightbox.showModal === "function") {
+  photos.forEach((a, i) =>
+    a.addEventListener("click", (e) => {
+      e.preventDefault();
+      showPhoto(i);
+      lightbox.showModal();
+    })
+  );
+  lightbox.addEventListener("click", (e) => {
+    const action = e.target.closest("[data-lb]")?.dataset.lb;
+    if (action === "prev") showPhoto(photoIndex - 1);
+    else if (action === "next") showPhoto(photoIndex + 1);
+    else if (action === "close" || e.target === lightbox) lightbox.close();
+  });
+  lightbox.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") showPhoto(photoIndex - 1);
+    if (e.key === "ArrowRight") showPhoto(photoIndex + 1);
+  });
+
+  // Swipe left/right to change photo, swipe down to close.
+  let touchX = 0;
+  let touchY = 0;
+  let swiped = false;
+  lightbox.addEventListener("touchstart", (e) => {
+    if (e.touches.length !== 1) return;
+    touchX = e.touches[0].clientX;
+    touchY = e.touches[0].clientY;
+  }, { passive: true });
+  lightbox.addEventListener("touchend", (e) => {
+    if (e.changedTouches.length !== 1) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    const dy = e.changedTouches[0].clientY - touchY;
+    swiped = true;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      showPhoto(photoIndex + (dx < 0 ? 1 : -1));
+    } else if (dy > 90 && dy > Math.abs(dx) * 1.5) {
+      lightbox.close();
+    } else {
+      swiped = false;
+    }
+  }, { passive: true });
+  // A swipe that ends on the dark background shouldn't also count as a tap-to-close.
+  lightbox.addEventListener("click", (e) => {
+    if (swiped) { e.stopImmediatePropagation(); swiped = false; }
+  }, true);
+}
+
+// ---- Falling leaves ----
+const leafFall = document.getElementById("leaf-fall");
+if (leafFall && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const LEAF =
+    '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 1C6 6 4 12 6.5 18c1 2.4 3 4 5.5 5 2.5-1 4.5-2.6 5.5-5C20 12 18 6 12 1Z"/><path d="M12 5v17" fill="none" stroke="rgba(255,255,255,.45)" stroke-width=".8" stroke-linecap="round"/></svg>';
+  const tints = ["#2a8a86", "#40bfb4", "#8fd9d1", "#1f5c5c", "#b8935a"];
+  const rand = (min, max) => min + Math.random() * (max - min);
+  const count = window.innerWidth < 600 ? 9 : 16;
+
+  for (let i = 0; i < count; i++) {
+    const leaf = document.createElement("span");
+    const dur = rand(11, 22);
+    const r0 = rand(-70, 40);
+    leaf.style.cssText =
+      `--x:${rand(0, 100).toFixed(1)}%;` +
+      `--size:${rand(12, 24).toFixed(0)}px;` +
+      `--dur:${dur.toFixed(1)}s;` +
+      `--delay:-${rand(0, dur).toFixed(1)}s;` + // negative delay: already mid-fall on load
+      `--sway:${rand(2.2, 4.5).toFixed(1)}s;` +
+      `--drift:${rand(-90, 90).toFixed(0)}px;` +
+      `--r0:${r0.toFixed(0)}deg;--r1:${(r0 + rand(50, 110)).toFixed(0)}deg;` +
+      `--alpha:${rand(0.35, 0.7).toFixed(2)};` +
+      `--tint:${tints[i % tints.length]}`;
+    leaf.innerHTML = LEAF;
+    leafFall.appendChild(leaf);
+  }
+}
