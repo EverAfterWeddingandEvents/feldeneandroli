@@ -4,6 +4,16 @@ const RSVP_URL = "https://script.google.com/macros/s/AKfycbzeOLy-9gTFLFk4zKkg65C
 // Ceremony: December 23, 2026, 2:00 PM Philippine time (UTC+8)
 const WEDDING = new Date("2026-12-23T14:00:00+08:00");
 
+// Our song. To add the music: put the mp3 in an "audio" folder and set
+// file to its path, e.g. file: "audio/here-with-me.mp3".
+// While file is empty the record still turns, just without sound.
+const MUSIC = {
+  file: "",
+  title: "Here With Me",
+  artist: "d4vd",
+  volume: 0.7,
+};
+
 // ---- Countdown ----
 const cd = document.getElementById("countdown");
 const parts = {
@@ -214,3 +224,93 @@ if (leafFall && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) 
     leafFall.appendChild(leaf);
   }
 }
+
+// ---- Song player ----
+(function setUpMusic() {
+  const box = document.getElementById("music");
+  if (!box) return;
+  const button = document.getElementById("music-btn");
+  const hint = document.getElementById("music-hint");
+  const progress = document.getElementById("music-progress");
+  document.getElementById("music-title").textContent = MUSIC.title;
+  document.getElementById("music-artist").textContent = MUSIC.artist;
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  let peekTimer = 0;
+  const peek = (ms) => { // show the song's name beside the record for a moment
+    box.classList.add("is-open");
+    clearTimeout(peekTimer);
+    peekTimer = setTimeout(() => box.classList.remove("is-open"), ms);
+  };
+
+  // No song file yet: the record simply turns, and a tap stops or starts it.
+  if (!MUSIC.file) {
+    let turning = !still;
+    const render = () => {
+      box.classList.toggle("is-playing", turning);
+      hint.textContent = "Our song";
+      button.setAttribute("aria-label",
+        `Our song: ${MUSIC.title} by ${MUSIC.artist}. ${turning ? "Stop" : "Start"} the animation`);
+    };
+    button.addEventListener("click", () => {
+      turning = !turning;
+      box.classList.add("is-touched");
+      render();
+      peek(3200);
+    });
+    render();
+    setTimeout(() => peek(4200), 1800);
+    return;
+  }
+
+  const song = new Audio();
+  song.preload = "none"; // nothing is downloaded until the song is played
+  song.loop = true;
+  song.src = MUSIC.file;
+  song.volume = MUSIC.volume;
+
+  let wanted = false;  // the guest wants music, even if it is still loading
+  let audible = false; // sound is actually coming out
+  let touched = false;
+
+  const render = () => {
+    box.classList.toggle("is-playing", wanted && audible);
+    box.classList.toggle("is-loading", wanted && !audible);
+    box.classList.toggle("is-touched", touched);
+    button.setAttribute("aria-label",
+      wanted ? "Pause the music" : `Play our song: ${MUSIC.title} by ${MUSIC.artist}`);
+    hint.textContent = wanted ? "Now playing" : touched ? "Paused" : "Play our song";
+  };
+  const play = async () => {
+    wanted = touched = true;
+    render();
+    try { await song.play(); return true; }
+    catch { wanted = false; render(); return false; }
+  };
+  const stop = () => { wanted = false; song.pause(); render(); };
+
+  song.addEventListener("playing", () => { audible = true; render(); });
+  song.addEventListener("waiting", () => { audible = false; render(); });
+  song.addEventListener("pause", () => { audible = false; wanted = false; render(); });
+  song.addEventListener("timeupdate", () => {
+    if (song.duration) progress.style.strokeDashoffset = (100 - (song.currentTime / song.duration) * 100).toFixed(2);
+  });
+  song.addEventListener("error", () => { box.hidden = true; }); // song file missing: no player
+
+  button.addEventListener("click", () => {
+    if (wanted) stop(); else play();
+    peek(3200);
+  });
+
+  // The first tap or click anywhere on the page starts the song.
+  const begin = async (event) => {
+    if (box.contains(event.target)) { listen(false); return; } // the button takes over
+    if (await play()) { listen(false); peek(4200); }
+  };
+  const listen = (on) => ["click", "keydown"].forEach((type) =>
+    document[on ? "addEventListener" : "removeEventListener"](type, begin, true));
+  listen(true);
+
+  render();
+  setTimeout(() => peek(4200), 1800);
+})();

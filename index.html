@@ -75,9 +75,11 @@
 <nav class="nav" id="nav">
   <a class="nav-mark" href="#top" aria-label="Back to top">F <span>&amp;</span> R</a>
   <div class="nav-links">
+    <a href="#story">Story</a>
     <a href="#details">Details</a>
-    <a href="#gallery">Gallery</a>
-    <a href="#entourage">Entourage</a>
+    <a class="nav-wide" href="#gallery">Gallery</a>
+    <a href="#attire">Attire</a>
+    <a class="nav-wide" href="#entourage">Entourage</a>
     <a href="#rsvp">RSVP</a>
   </div>
 </nav>
@@ -118,13 +120,40 @@
     <p class="tagline">We can’t say <em>“I do”</em> without you!</p>
   </div>
 
-  <a class="scroll-cue" href="#details" aria-label="Scroll to details">
+  <a class="scroll-cue" href="#story" aria-label="Scroll to our story">
     <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </a>
   </div>
 </header>
 
 <main>
+
+<section class="section section-tint" id="story">
+  <svg class="leaf leaf-side" aria-hidden="true"><use href="#sprig"/></svg>
+  <div class="wrap narrow">
+    <p class="kicker reveal">How It All Began</p>
+    <h2 class="reveal">Our Story</h2>
+
+    <div class="story">
+      <div class="story-part reveal">
+        <p class="story-year">2023</p>
+        <p>Our journey began in the year 2023. What started as a simple chat conversation quickly turned into hours of laughter over video calls, shared dreams, and the feeling of having known each other forever.</p>
+      </div>
+      <div class="story-part reveal">
+        <p class="story-year">Since that day</p>
+        <p>We’ve built countless memories together, from spontaneous road trips and food trips to supporting each other through every new adventure life has brought our way.</p>
+      </div>
+      <div class="story-part reveal">
+        <p class="story-year">2024 &amp; 2026</p>
+        <p>Our greatest blessings arrived: our beautiful daughters, Akira &amp; Alethea, turning our love story into a family story.</p>
+      </div>
+      <div class="story-part story-now reveal">
+        <p class="story-year">And now</p>
+        <p>As we step into the next chapter, we’re beyond excited to say <em>“I do”</em> and celebrate our journey surrounded by the people who’ve been part of our story from the very beginning.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section class="section" id="details">
   <div class="wrap">
@@ -211,20 +240,50 @@
 <section class="section" id="motif">
   <div class="wrap narrow">
     <p class="kicker reveal">Colour Motif</p>
-    <h2 class="reveal">Turquoise</h2>
+    <h2 class="reveal">Teal</h2>
     <div class="swatches reveal" aria-hidden="true">
-      <i style="background:#1f5c5c"></i>
-      <i style="background:#2a8a86"></i>
-      <i style="background:#40bfb4"></i>
-      <i style="background:#8fd9d1"></i>
-      <i style="background:#d6f0ec"></i>
+      <i style="background:#17494b"></i>
+      <i style="background:#23787a"></i>
+      <i style="background:#36a9a1"></i>
+      <i style="background:#7fcfc6"></i>
+      <i style="background:#c9ebe6"></i>
     </div>
-    <p class="lede reveal">Our day will be dressed in shades of turquoise and teal.</p>
+    <p class="lede reveal">Our day will be dressed in shades of teal.</p>
   </div>
 </section>
 
-<section class="section section-tint" id="entourage">
-  <svg class="leaf leaf-side" aria-hidden="true"><use href="#sprig"/></svg>
+<section class="section section-tint" id="attire">
+  <div class="wrap">
+    <p class="kicker reveal">Dress Code</p>
+    <h2 class="reveal">What to Wear</h2>
+
+    <h3 class="attire-head reveal">Sponsors</h3>
+    <div class="attire-pair">
+      <figure class="reveal">
+        <img src="images/attire-ninang.webp" width="664" height="964" loading="lazy" alt="A floor-length off-shoulder gown in champagne satin">
+        <figcaption><b>Ninang</b><span>Champagne gown</span></figcaption>
+      </figure>
+      <figure class="reveal">
+        <img src="images/attire-ninong.webp" width="300" height="964" loading="lazy" alt="A cream embroidered barong with dark trousers">
+        <figcaption><b>Ninong</b><span>Barong</span></figcaption>
+      </figure>
+    </div>
+
+    <h3 class="attire-head reveal">Guests</h3>
+    <p class="lede reveal">Semi-formal to formal attire</p>
+    <p class="attire-note reveal">Shades of teal are most welcome.</p>
+    <div class="attire-guests">
+      <figure class="attire-ladies reveal">
+        <img src="images/attire-ladies.webp" width="1500" height="655" loading="lazy" alt="Five long gowns in shades of teal, from deep teal to pale aqua">
+      </figure>
+      <figure class="attire-gents reveal">
+        <img src="images/attire-gents.webp" width="1112" height="656" loading="lazy" alt="Five long-sleeved shirts with dark trousers in shades of teal, from deep teal to pale aqua">
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="entourage">
   <div class="wrap">
     <p class="kicker reveal">With Love &amp; Gratitude</p>
     <h2 class="reveal">The Entourage</h2>
@@ -297,7 +356,7 @@
   </div>
 </section>
 
-<section class="section" id="rsvp">
+<section class="section section-tint" id="rsvp">
   <div class="wrap narrow">
     <p class="kicker reveal">RSVP</p>
     <h2 class="reveal">Be Our Guest</h2>
@@ -359,6 +418,29 @@
   <p class="footer-mark">Feldene <span>♥</span> Roli</p>
   <p class="footer-date">12 · 23 · 2026</p>
 </footer>
+
+<!-- Floating song player. Song and settings: MUSIC at the top of script.js -->
+<aside class="music" id="music" aria-label="Our song">
+  <button class="music-btn" id="music-btn" type="button">
+    <span class="music-label" aria-hidden="true">
+      <span class="music-eq"><i></i><i></i><i></i><i></i></span>
+      <span class="music-text">
+        <small id="music-hint">Our song</small>
+        <span class="music-song"><b id="music-title"></b><em id="music-artist"></em></span>
+      </span>
+    </span>
+    <svg class="music-ring" viewBox="0 0 64 64" aria-hidden="true">
+      <circle cx="32" cy="32" r="30.5"/>
+      <circle class="music-progress" id="music-progress" cx="32" cy="32" r="30.5" pathLength="100"/>
+    </svg>
+    <span class="music-disc" aria-hidden="true"></span>
+    <span class="music-hub" aria-hidden="true">
+      <svg class="music-play" viewBox="0 0 24 24"><path d="M8.5 5.2v13.6a.8.8 0 0 0 1.22.68l10.8-6.8a.8.8 0 0 0 0-1.36L9.72 4.52a.8.8 0 0 0-1.22.68z"/></svg>
+      <svg class="music-pause" viewBox="0 0 24 24"><rect x="6" y="4.5" width="4.2" height="15" rx="1"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1"/></svg>
+    </span>
+  </button>
+  <span class="music-notes" aria-hidden="true"><i>♪</i><i>♫</i><i>♪</i></span>
+</aside>
 
 <script src="script.js"></script>
 </body>
