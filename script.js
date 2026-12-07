@@ -8,7 +8,7 @@ const WEDDING = new Date("2026-12-23T14:00:00+08:00");
 // file to its path, e.g. file: "audio/here-with-me.mp3".
 // While file is empty the record still turns, just without sound.
 const MUSIC = {
-  file: "",
+  file: "audio/here-with-me.mp3",
   title: "Here With Me",
   artist: "d4vd",
   volume: 0.7,
