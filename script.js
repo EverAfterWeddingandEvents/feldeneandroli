@@ -52,7 +52,7 @@ const ics = [
   "DTEND:20261223T140000Z", // 10:00 PM PHT
   "SUMMARY:Feldene & Roli's Wedding",
   "LOCATION:St. Joseph The Holy Rosary Cathedral\\, Sindangan\\, Zamboanga del Norte",
-  "DESCRIPTION:Ceremony at 2:00 PM. Reception to follow at Aira's Complex\\, Maningol Building\\, Sindangan.",
+  "DESCRIPTION:Ceremony at 2:00 PM. Reception to follow at Aira's Complex\\, Maningo Building\\, Sindangan.",
   "END:VEVENT",
   "END:VCALENDAR",
 ].join("\r\n");
